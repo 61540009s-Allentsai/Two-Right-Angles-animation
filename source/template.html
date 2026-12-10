@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Right Angles — The Story at a Glance</title>
+<style>
+:root{--en:"Palatino Linotype","Book Antiqua",Palatino,"EB Garamond",Garamond,Georgia;--zh:"Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","Songti TC",serif;--f:var(--en),var(--zh);--bar:9vh;--cream:#efe4c8;--brass:#c9a25a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:var(--f);color:var(--cream)}
+#stage{position:fixed;inset:0;cursor:pointer}#stage canvas{display:block}
+/* 電影黑邊 */
+.bar{position:fixed;left:0;right:0;height:var(--bar);background:#000;z-index:5;display:flex;align-items:center;padding:0 2.2vw}
+#topbar{top:0;justify-content:space-between;font-size:clamp(11px,1vw,14px);letter-spacing:.28em;color:#b8a888}
+#topbar b{font-weight:normal;color:var(--brass)}
+#meta{font-style:italic;letter-spacing:.08em;color:#cdbf9f}
+#botbar{bottom:0;justify-content:center}
+#sub{max-width:min(1100px,80vw);text-align:center;font-size:clamp(14px,1.35vw,20px);line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .7s,transform .7s}
+#sub.on{opacity:1;transform:none}
+#sub.mom i{color:#f3e2b4}#sub small{display:block;font-size:.72em;letter-spacing:.2em;color:#8f8268;margin-top:2px;font-style:normal}
+#ctl{position:fixed;right:1.6vw;bottom:calc(var(--bar) + 10px);z-index:6;display:flex;gap:6px}
+#ctl button,#menu,#lang{font-family:var(--f);background:rgba(10,8,6,.55);color:#d9cba8;border:1px solid rgba(201,162,90,.45);padding:4px 10px;font-size:13px;cursor:pointer;letter-spacing:.1em}
+#ctl button:hover,#menu:hover,#lang:hover{background:rgba(201,162,90,.25)}
+#keys.off{opacity:0}#keys{transition:opacity 1s;position:fixed;left:1.6vw;bottom:calc(var(--bar) + 12px);z-index:6;font-size:11px;letter-spacing:.15em;color:rgba(230,215,180,.55)}
+#barw{position:fixed;left:0;right:0;bottom:var(--bar);height:2px;z-index:6;background:rgba(255,255,255,.06)}#bar{height:100%;width:0;background:var(--brass);opacity:.7}
+/* 片頭 */
+#title{position:fixed;left:0;right:0;top:var(--bar);bottom:var(--bar);z-index:4;display:flex;flex-direction:column;justify-content:center;padding-left:7vw;opacity:0;pointer-events:none;transition:opacity 1.2s;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 45%,transparent 70%)}
+#title.on{opacity:1;pointer-events:auto;cursor:pointer}
+#title h1{margin:0;font-weight:normal;font-style:italic;font-size:clamp(40px,6vw,92px);color:#f1e4c2;letter-spacing:.02em;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+#title h2{margin:.2em 0 1.2em;font-weight:normal;font-style:italic;font-size:clamp(18px,2vw,30px);color:var(--brass)}
+#title p{margin:.25em 0;font-size:clamp(12px,1vw,15px);letter-spacing:.25em;color:#b9ab8c}
+#title .z{letter-spacing:.3em}
+#hint{margin-top:2.4em!important;color:#e9d9b0!important;animation:breathe 2.4s infinite}
+#hint.off{display:none}
+@keyframes breathe{50%{opacity:.35}}
+/* 章名卡（全黑） */
+#card{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s}
+#card.on{opacity:1;pointer-events:auto;cursor:pointer}
+#cardEn{font-size:clamp(22px,2.6vw,40px);letter-spacing:.5em;color:#efe1bd;padding-left:.5em}
+#cardZh{font-family:var(--zh);font-size:clamp(16px,1.6vw,24px);letter-spacing:.6em;color:#a8987a;margin-top:.6em;padding-left:.6em}
+#cardAng{font-size:clamp(20px,2.2vw,34px);color:var(--brass);margin-top:1.1em;letter-spacing:.08em}
+#cardSub{font-style:italic;font-size:clamp(14px,1.3vw,19px);color:#c8b994;margin-top:1.4em}
+#card .orn{width:240px;height:14px;margin:1.2em 0 0;background:radial-gradient(circle,#c9a25a 2.5px,transparent 3px) center/14px 14px no-repeat,linear-gradient(90deg,transparent,#c9a25a 30%,#c9a25a 70%,transparent) center/100% 1px no-repeat}
+/* 每部的重點頁 */
+#recap{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);z-index:4;width:min(980px,82vw);padding:2.2em 2.8em 2em;color:#3a2412;opacity:0;pointer-events:none;transition:opacity .8s,transform .8s;
+ background:radial-gradient(ellipse at 50% 40%,#f1e4c4,#e3cfa2 70%,#cdb27e);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.35);outline:2px solid #6b4a24;outline-offset:-14px}
+#recap.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer}
+#recap::before{content:"";position:absolute;inset:20px;border:1px solid rgba(107,74,36,.6);pointer-events:none}
+#recapK{text-align:center;font-size:12px;letter-spacing:.45em;color:#7a5a32}
+#recapH{text-align:center;font-style:italic;font-size:clamp(24px,2.4vw,36px);margin:.25em 0 .6em}
+#recapH span{display:block;font-style:normal;font-size:.5em;letter-spacing:.2em;color:#8a2a1a;margin-top:.3em}
+#recapT{width:100%;border-collapse:collapse;font-size:clamp(14px,1.25vw,18px)}
+#recapT td{padding:.55em .5em;border-top:1px solid rgba(107,74,36,.35);vertical-align:top}
+#recapT td.a{white-space:nowrap;font-variant:small-caps;letter-spacing:.08em;color:#6b4a24;width:7.5em}
+#recapT td.b{white-space:nowrap;font-style:italic;color:#7a5a32;width:8em}
+#recapT .s{font-size:.82em;color:#7a5f40;margin-top:.2em}#recapT .zh,#recapT .s:lang(zh){font-family:var(--zh)}
+/* 結尾 */
+#end{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1s}
+#end.on{opacity:1;pointer-events:auto;cursor:pointer}
+#end1,#end2{opacity:0;transition:opacity 2s;text-align:center;font-style:italic;text-shadow:0 2px 24px #000}
+#end1{font-size:clamp(20px,2.4vw,38px);color:#efe2c0;line-height:1.5}
+#end1 small{display:block;font-style:normal;font-family:var(--zh);font-size:.55em;color:#b4a581;letter-spacing:.3em;margin-top:.5em}
+#end2{font-size:clamp(42px,5.5vw,86px);color:var(--brass);margin-top:.5em}
+#end2 small{display:block;font-style:normal;font-family:var(--zh);font-size:.32em;letter-spacing:.5em;color:#b4a581}
+#end1.on,#end2.on{opacity:1}
+/* 目錄 */
+#outline{position:fixed;top:var(--bar);right:0;bottom:var(--bar);width:min(380px,90vw);z-index:7;background:rgba(14,10,7,.94);border-left:1px solid rgba(201,162,90,.35);overflow:auto;transform:translateX(100%);transition:transform .4s;padding:14px 0}
+#outline.on{transform:none}
+#outline ol{list-style:none;margin:0;padding:0}
+#outline li{padding:7px 22px;cursor:pointer;font-size:14px;color:#d8c9a6;border-left:3px solid transparent}
+#outline li span{display:block;font-family:var(--zh);font-size:12px;color:#8f8166}
+#outline li.k-card{color:var(--brass);letter-spacing:.2em;font-size:12px;margin-top:8px}
+#outline li.k-recap{font-style:italic;color:#c9a25a}
+#outline li.on{border-left-color:var(--brass);background:rgba(201,162,90,.12)}
+#outline li:hover{background:rgba(201,162,90,.08)}
+#loader{position:fixed;inset:0;z-index:9;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#b9a985;letter-spacing:.3em;font-style:italic;transition:opacity .8s}
+#loader.off{opacity:0;pointer-events:none}
+#loader i{display:block;width:6px;height:16px;border-radius:50% 50% 40% 40%;background:radial-gradient(#fff6d0,#ffb040 60%,transparent 70%);margin-bottom:18px;animation:fl .18s infinite alternate}
+@keyframes fl{to{transform:scale(1.15,.9)}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loader"><i></i>lighting the candle…</div>
+<div id="topbar" class="bar"><span>TWO RIGHT ANGLES <b>·</b> THE STORY AT A GLANCE</span><span id="meta"></span><span><button id="lang">中文</button> <button id="menu">☰</button></span></div>
+<div id="botbar" class="bar"><div id="sub"></div></div>
+<div id="barw"><div id="bar"></div></div>
+<div id="keys">← → page · space film · T contents · S summary · L 中文/EN</div>
+<div id="ctl"><button id="prevB">‹</button><button id="play">▶</button><button id="nextB">›</button></div>
+<div id="title">
+  <h1>Two Right Angles</h1>
+  <h2>Fourteen Seconds of Doubt</h2>
+  <p>THE STORY AT A GLANCE</p>
+  <p class="z">兩直角　·　故事簡介</p>
+  <p>Hong-Ren Tsai · Hung-Wei Hsu</p>
+  <p id="hint">Click to open the book</p>
+</div>
+<div id="card"><div id="cardEn"></div><div id="cardZh"></div><div class="orn"></div><div id="cardAng"></div><div id="cardSub"></div></div>
+<div id="recap"><div id="recapK">THE STORY SO FAR</div><div id="recapH"></div><table id="recapT"></table></div>
+<div id="end"><div id="end1">The three angles of a triangle are equal to two right angles.<small>三角形的三個角，等於兩直角。</small></div><div id="end2">Approximately.<small>近似地</small></div></div>
+<div id="outline"></div>
+<script>window.__IMG=__IMG_JSON__;</script>
+<script>window.__RELIEF=__RELIEF_JSON__;</script>
+<script type="module">
+__THREE__
+__DATA__
+__PAINT__
+__MODELS__
+__RELIEFJS__
+__APP__
+</script>
+</body>
+</html>
