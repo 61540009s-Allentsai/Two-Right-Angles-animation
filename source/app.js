@@ -4,14 +4,21 @@
 // ---------- 渲染器、光 ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.getElementById('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x090605);
 const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, .01, 60);
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+// 依畫面比例調整：直向手機時畫布只佔上下黑邊之間，並放寬視角，避免人物被裁掉
+function fitView() {
+  const st = document.getElementById('stage'), w = st.clientWidth || innerWidth, h = st.clientHeight || innerHeight, a = w / h;
+  let fov = 34;
+  if (a < 1.5) { const ht = Math.tan(17 * Math.PI / 180) * 1.5 * (a < 1 ? .8 : 1); fov = Math.min(80, 2 * Math.atan(ht / a) * 180 / Math.PI); }
+  camera.fov = fov; camera.aspect = a; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+}
+fitView();
+addEventListener('resize', fitView);
 // 環境反射（讓黃銅與瓷釉有光澤）
 {
   const env = new THREE.Scene(); const sg = new THREE.SphereGeometry(10, 32, 16); const col = [];
@@ -350,6 +357,7 @@ card('P0', '1860 · A letter, and a promise kept for thirty-seven years', '1860 
 chBeat('prologue');
 card('P1', 'The angle at the Brocken', 'Brocken 的角'); ['ch1', 'ch2', 'ch3', 'i1'].forEach(chBeat); recap('P1');
 card('P2', 'The angle at the Hohehagen', 'Hohehagen 的角'); ['ch4', 'ch5', 'ch6', 'i2'].forEach(chBeat); recap('P2');
+BEATS.push({ kind: 'gate', dur: 9999, label: 'Spoiler stop', zl: '劇透停點' });
 card('P3', 'The angle at the Inselsberg', 'Inselsberg 的角'); ['ch7', 'ch8', 'ch9', 'ch10'].forEach(chBeat); recap('P3');
 card('P4', '1860 · What the letter said', '1860 年 · 那封信說了什麼'); chBeat('epilogue');
 BEATS.push({ kind: 'finale', dur: 14, label: 'The Great Triangle', zl: '大三角形',
@@ -391,6 +399,7 @@ function ui() {
   $('card').classList.toggle('on', B.kind === 'card');
   $('recap').classList.toggle('on', B.kind === 'recap');
   $('end').classList.toggle('on', B.kind === 'end');
+  $('gate').classList.toggle('on', B.kind === 'gate');
   if (B.kind === 'card') { const P = PARTS[B.part]; $('cardEn').textContent = P.en; $('cardZh').textContent = P.zh; $('cardAng').textContent = P.angle || ''; $('cardSub').textContent = lang === 'zh' ? B.zsub : B.sub; }
   if (B.kind === 'recap') {
     const P = PARTS[B.part];
@@ -402,6 +411,7 @@ function ui() {
   subPhase = ''; $('sub').className = '';
   [...$('outline').querySelectorAll('li')].forEach((li, j) => li.classList.toggle('on', j === beat));
   $('lang').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.body.classList.toggle('zh', lang === 'zh'); document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
 }
 function updateSub(B, t) {
   let ph = '', html = '';
@@ -470,7 +480,7 @@ function apply(B, t, time) {
   drawMap(mpP); setBeams(mpP, time);
   mapLight.intensity = (B.kind === 'finale' ? k(t, 0, 2) : B.kind === 'end' ? 1 : 0) * 2.2;
   // 亮度
-  const dim = B.kind === 'card' ? .35 : (B.kind === 'recap' ? .7 : (B.kind === 'end' ? lerp(1, .55, k(t, 0, 4)) : 1));
+  const dim = B.kind === 'gate' ? .45 : B.kind === 'card' ? .35 : (B.kind === 'recap' ? .7 : (B.kind === 'end' ? lerp(1, .55, k(t, 0, 4)) : 1));
   renderer.toneMappingExposure = 1.15 * dim;
 }
 
@@ -479,6 +489,11 @@ function next() { started = true; $('hint').classList.add('off'); $('keys').clas
 function prev() { started = true; go(beat - 1); }
 function togglePlay() { started = true; $('hint').classList.add('off'); playing = !playing; $('play').textContent = playing ? '❚❚' : '▶'; if (playing && beat === 0) go(1); }
 addEventListener('keydown', e => {
+  if (window.__helioOn) return;
+  if ($('read').classList.contains('on')) { if (e.key === 'Escape') closeRead(); return; }
+  if ($('math').classList.contains('on')) { if (e.key === 'Escape') closeMath(); return; }
+  if ($('about').classList.contains('on')) { if (e.key === 'Escape') closeAbout(); return; }
+  if ($('people').classList.contains('on')) { if (e.key === 'Escape') closePeople(); else if (e.key === 'ArrowRight') showPerson(pIdx + 1); else if (e.key === 'ArrowLeft') showPerson(pIdx - 1); return; }
   const key = e.key.toLowerCase();
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'Enter') next();
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
@@ -488,7 +503,80 @@ addEventListener('keydown', e => {
   else if (key === 'l') { lang = lang === 'en' ? 'zh' : 'en'; ui(); }
   else if (e.key === 'Home') go(0);
 });
-$('stage').addEventListener('click', next);
+$('stage').addEventListener('click', () => { if (swiped) { swiped = false; return; } if (BEATS[beat].kind === 'gate') return; next(); });
+// 手機：左右滑動翻頁
+let tx = null, ty = 0, swiped = false;
+addEventListener('touchstart', e => { if (e.touches.length === 1 && !e.target.closest('#outline,#about,#math,#people,#read,#gate,#title .glass,button')) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; setTimeout(() => swiped = false, 400); dx < 0 ? next() : prev(); } }, { passive: true });
+// 書介卡、完整書介、結尾按鈕
+const totalMin = Math.round(BEATS.reduce((a, b) => a + (b.kind === 'gate' ? 0 : b.dur), 0) / 60);
+document.querySelectorAll('.mins').forEach(e => e.textContent = totalMin);
+function openAbout() { if (playing) togglePlay(); $('about').classList.add('on'); $('about').setAttribute('aria-hidden', 'false'); setTimeout(() => $('aboutX').focus(), 50); }
+function closeAbout() { $('about').classList.remove('on'); $('about').setAttribute('aria-hidden', 'true'); }
+const btn = (id, f) => $(id).addEventListener('click', e => { e.stopPropagation(); f(); });
+btn('watchB', () => { if (!playing) togglePlay(); else go(1); });
+btn('aboutB', openAbout); btn('endAboutB', openAbout); btn('aboutX', closeAbout); btn('aboutCloseB', closeAbout);
+btn('aboutWatchB', () => { closeAbout(); started = true; if (beat === BEATS.length - 1 || beat === 0) go(1); if (!playing) togglePlay(); });
+btn('againB', () => { go(1); if (!playing) togglePlay(); });
+btn('gateGo', () => next());
+btn('gateStop', () => { if (playing) togglePlay(); openRead('prologue'); });
+// 試讀：序章＋第一章，中英對照
+let readCh = 'prologue';
+function renderRead() {
+  const S = SAMPLE[readCh], last = readCh === 'ch1';
+  $('readBody').innerHTML = `<h3><span class="en-only">${S.hen}</span><span class="zh-only">${S.hzh}</span></h3><p class="place"><span class="en-only">${S.pen}</span><span class="zh-only">${S.pzh}</span></p>`
+    + S.p.map(([e, z]) => `<div class="pp"><p class="e" lang="en">${e}</p><p class="z" lang="zh-Hant">${z}</p></div>`).join('')
+    + (last ? `<p class="endnote"><span class="en-only">END OF SAMPLE</span><span class="zh-only">試 讀 結 束</span></p><div class="cta"><button class="pri" data-go="watch"><span class="en-only">▶ Watch the story</span><span class="zh-only">▶ 觀看故事簡介</span></button><button data-go="about"><span class="en-only">About the novel</span><span class="zh-only">關於這本小說</span></button></div>`
+      : `<div class="ornament">· · ·</div><div class="cta"><button class="pri" data-go="ch1"><span class="en-only">Continue to Chapter 1 ›</span><span class="zh-only">繼續讀第一章 ›</span></button></div>`);
+  document.querySelectorAll('#read [data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === readCh));
+  $('readBody').scrollTop = 0;
+}
+function setReadMode(m) { $('readBody').className = 'm-' + m; document.querySelectorAll('#read [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); }
+function openRead(c) { if (playing) togglePlay(); closeAbout(); closePeople(); readCh = c || readCh; renderRead();
+  if (!openRead.done) { setReadMode(innerWidth < 820 ? lang : 'both'); openRead.done = true; }
+  $('read').classList.add('on'); $('read').setAttribute('aria-hidden', 'false'); setTimeout(() => $('readX').focus(), 50); }
+function closeRead() { $('read').classList.remove('on'); $('read').setAttribute('aria-hidden', 'true'); }
+btn('readB', () => openRead('prologue')); btn('endReadB', () => openRead('prologue')); btn('readX', closeRead);
+document.querySelectorAll('#read [data-c]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); readCh = b.dataset.c; renderRead(); }));
+document.querySelectorAll('#read [data-m]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setReadMode(b.dataset.m); }));
+$('read').addEventListener('click', e => { e.stopPropagation(); const g = e.target.closest('[data-go]');
+  if (g) { const k = g.dataset.go; if (k === 'ch1') { readCh = 'ch1'; renderRead(); } else if (k === 'about') { closeRead(); openAbout(); } else if (k === 'watch') { closeRead(); started = true; go(1); if (!playing) togglePlay(); } }
+  else if (e.target.id === 'read') closeRead(); });
+$('about').addEventListener('click', e => { e.stopPropagation(); if (e.target.id === 'about') closeAbout(); });
+// ---------- 數學背景 ----------
+function openMath(n) { if (playing) togglePlay(); closeAbout(); closeRead(); closePeople();
+  const b = $('mathBody'); if (!b.firstChild) b.appendChild($('mathTpl').content.cloneNode(true));
+  $('math').classList.add('on'); $('math').setAttribute('aria-hidden', 'false');
+  if (n) mathGo(n); setTimeout(() => $('mathX').focus({ preventScroll: true }), 50); }
+function closeMath() { $('math').classList.remove('on'); $('math').setAttribute('aria-hidden', 'true'); }
+function mathGo(n) { const b = $('mathBody'); n = +n;
+  const t = n ? document.getElementById('m' + n) : null;
+  b.scrollTo({ top: t ? t.offsetTop - b.offsetTop - 8 : 0, behavior: 'smooth' }); $('mathNav').value = '0'; }
+btn('mathB', () => openMath()); btn('aboutMathB', () => openMath()); btn('mathX', closeMath);
+$('mathNav').addEventListener('change', e => mathGo(e.target.value));
+$('mathNav').addEventListener('click', e => e.stopPropagation());
+$('math').addEventListener('click', e => { e.stopPropagation(); const g = e.target.closest('[data-m]');
+  if (g) mathGo(g.dataset.m); else if (e.target.id === 'math') closeMath(); });
+
+$('title').addEventListener('click', e => e.stopPropagation());
+setTimeout(() => $('rot').classList.add('off'), 6000);
+// 人物介紹（手動切換，不自動輪播）
+const AGE_CAP = { winkel_1813: ['Göttingen, 1813 · a student of twenty', '1813 年，哥廷根 · 二十歲的學生'], winkel_1821: ['1821 · lieutenant of artillery, on the survey', '1821 年 · 砲兵中尉，加入測量隊'], winkel_1860: ['1860 · a retired major of sixty-seven', '1860 年 · 六十七歲的退役少校'] };
+let pIdx = 0, wAge = 'winkel_1821';
+function showPerson(i) { pIdx = (i + 2) % 2; document.querySelectorAll('.person').forEach((el, j) => el.classList.toggle('on', j === pIdx));
+  document.querySelectorAll('.tabs button').forEach((b, j) => b.setAttribute('aria-selected', j === pIdx)); $('pPos').textContent = (pIdx + 1) + ' / 2'; document.querySelector('#people .glass').scrollTop = 0; }
+function setAge(a) { wAge = a; $('wImg').src = RELIEF_IMG(a); document.querySelectorAll('.ages button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === a));
+  $('wCap').innerHTML = `<span class="en-only">${AGE_CAP[a][0]}</span><span class="zh-only">${AGE_CAP[a][1]}</span>`; }
+const RELIEF_IMG = n => window.__RELIEF[n].img;
+function openPeople(i) { if (playing) togglePlay(); if (!$('gImg').src) $('gImg').src = RELIEF_IMG('gauss_1821'); setAge(wAge); showPerson(i || 0); closeAbout();
+  $('people').classList.add('on'); $('people').setAttribute('aria-hidden', 'false'); setTimeout(() => $('peopleX').focus(), 50); }
+function closePeople() { $('people').classList.remove('on'); $('people').setAttribute('aria-hidden', 'true'); }
+btn('peopleT', () => openPeople(pIdx)); btn('peopleX', closePeople);
+btn('pPrev', () => showPerson(pIdx - 1)); btn('pNext', () => showPerson(pIdx + 1));
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showPerson(+b.dataset.p); }));
+document.querySelectorAll('.ages button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setAge(b.dataset.a); }));
+$('people').addEventListener('click', e => { e.stopPropagation(); if (e.target.id === 'people') closePeople(); });
 $('play').onclick = e => { e.stopPropagation(); togglePlay(); };
 $('nextB').onclick = e => { e.stopPropagation(); next(); };
 $('prevB').onclick = e => { e.stopPropagation(); prev(); };
@@ -496,7 +584,7 @@ $('menu').onclick = e => { e.stopPropagation(); $('outline').classList.toggle('o
 $('lang').onclick = e => { e.stopPropagation(); lang = lang === 'en' ? 'zh' : 'en'; ui(); };
 $('outline').innerHTML = '<ol>' + BEATS.map((b, j) => `<li data-j="${j}" class="k-${b.kind}">${b.label}<span>${b.zl}</span></li>`).join('') + '</ol>';
 $('outline').onclick = e => { const li = e.target.closest('li'); if (li) { started = true; $('hint').classList.add('off'); go(+li.dataset.j); $('outline').classList.remove('on'); } e.stopPropagation(); };
-['card', 'recap', 'end', 'title'].forEach(id => $(id).addEventListener('click', next));
+['card', 'recap', 'end'].forEach(id => $(id).addEventListener('click', e => { if (!e.target.closest('button')) next(); }));
 
 // ---------- 載入 ----------
 const params = new URLSearchParams(location.search);
@@ -526,17 +614,19 @@ async function boot() {
   go(start);
   if (AT !== null) { started = true; $('hint').classList.add('off'); }
   $('loader').classList.add('off');
+  if (params.has('math')) openMath(params.get('math'));
   requestAnimationFrame(loop);
 }
 const clock = new THREE.Clock(); let time = 0;
 function loop() {
+  if (window.__helioOn) { clock.getDelta(); requestAnimationFrame(loop); return; }
   const dt = Math.min(clock.getDelta(), .05); time += dt;
   const B = BEATS[beat];
   beatT = AT !== null ? +AT : beatT + dt;
   if (playing && beatT > B.dur && beat < BEATS.length - 1) go(beat + 1);
   const t = beatT;
   let p, l;
-  if (B.kind === 'chapter' || B.kind === 'recap') [p, l] = CAM.chapter(Math.min(t, 20), B.kind === 'chapter' ? B.ch : shownCh);
+  if (B.kind === 'chapter' || B.kind === 'recap' || B.kind === 'gate') [p, l] = CAM.chapter(Math.min(t, 20), B.kind === 'chapter' ? B.ch : shownCh);
   else if (B.kind === 'card') [p, l] = shownCh >= 0 ? CAM.chapter(20, shownCh) : CAM.title(9);
   else [p, l] = CAM[B.kind](t);
   const m = camFrom ? E.io3(clamp(beatT / 2.2)) : 1;
@@ -544,7 +634,7 @@ function loop() {
   camera.lookAt(curLook);
   apply(B, t, time);
   updateSub(B, t);
-  if (B.kind === 'end') { $('end1').classList.toggle('on', t > .8); $('end2').classList.toggle('on', t > 3.2); }
+  if (B.kind === 'end') { $('end1').classList.toggle('on', t > .8); $('end2').classList.toggle('on', t > 3.2); $('endCta').classList.toggle('on', t > 5.5); } else $('endCta').classList.remove('on');
   $('bar').style.width = (100 * clamp(beatT / B.dur)) + '%';
   renderer.render(scene, camera);
   requestAnimationFrame(loop);

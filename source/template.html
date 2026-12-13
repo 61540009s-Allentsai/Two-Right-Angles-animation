@@ -4,33 +4,237 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Right Angles — The Story at a Glance</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Two Right Angles 兩直角 — The Story at a Glance">
+<meta property="og:description" content="1821 年，高斯與一位砲兵軍官量了一個巨大的三角形，三個角加起來差了十四秒。一部關於非歐幾何前夜的數學史小說。A historical novel of Gauss and the Hanover survey.">
+<meta property="og:image" content="https://61540009s-allentsai.github.io/Two-Right-Angles-animation/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://61540009s-allentsai.github.io/Two-Right-Angles-animation/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Two Right Angles: a historical novel of Gauss and the 1821 Hanover survey, told through the memories of the officer who held his mirror. 高斯數學史小說《兩直角》故事簡介。">
 <style>
-:root{--en:"Palatino Linotype","Book Antiqua",Palatino,"EB Garamond",Garamond,Georgia;--zh:"Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","Songti TC",serif;--f:var(--en),var(--zh);--bar:9vh;--cream:#efe4c8;--brass:#c9a25a}
+:root{--en:"Palatino Linotype","Book Antiqua",Palatino,"EB Garamond",Garamond,Georgia;--zh:"Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","Songti TC",serif;--f:var(--en),var(--zh);--bar:9vh;--bb:var(--bar);--cream:#efe4c8;--brass:#c9a25a}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:var(--f);color:var(--cream)}
-#stage{position:fixed;inset:0;cursor:pointer}#stage canvas{display:block}
+#stage{position:fixed;inset:0;cursor:pointer;touch-action:pan-y}#stage canvas{display:block}
 /* 電影黑邊 */
-.bar{position:fixed;left:0;right:0;height:var(--bar);background:#000;z-index:5;display:flex;align-items:center;padding:0 2.2vw}
-#topbar{top:0;justify-content:space-between;font-size:clamp(11px,1vw,14px);letter-spacing:.28em;color:#b8a888}
+.bar{position:fixed;left:0;right:0;height:var(--bar);background:rgba(6,4,3,.55);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);z-index:5;display:flex;align-items:center;padding:0 2.2vw}
+#topbar{top:0;gap:12px;border-bottom:1px solid rgba(201,162,90,.18);justify-content:space-between;font-size:clamp(11px,1vw,14px);letter-spacing:.28em;color:#b8a888}
 #topbar b{font-weight:normal;color:var(--brass)}
 #meta{font-style:italic;letter-spacing:.08em;color:#cdbf9f}
-#botbar{bottom:0;justify-content:center}
+#botbar{bottom:0;height:var(--bb);border-top:1px solid rgba(201,162,90,.18);justify-content:center}
 #sub{max-width:min(1100px,80vw);text-align:center;font-size:clamp(14px,1.35vw,20px);line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .7s,transform .7s}
 #sub.on{opacity:1;transform:none}
 #sub.mom i{color:#f3e2b4}#sub small{display:block;font-size:.72em;letter-spacing:.2em;color:#8f8268;margin-top:2px;font-style:normal}
-#ctl{position:fixed;right:1.6vw;bottom:calc(var(--bar) + 10px);z-index:6;display:flex;gap:6px}
-#ctl button,#menu,#lang{font-family:var(--f);background:rgba(10,8,6,.55);color:#d9cba8;border:1px solid rgba(201,162,90,.45);padding:4px 10px;font-size:13px;cursor:pointer;letter-spacing:.1em}
-#ctl button:hover,#menu:hover,#lang:hover{background:rgba(201,162,90,.25)}
-#keys.off{opacity:0}#keys{transition:opacity 1s;position:fixed;left:1.6vw;bottom:calc(var(--bar) + 12px);z-index:6;font-size:11px;letter-spacing:.15em;color:rgba(230,215,180,.55)}
-#barw{position:fixed;left:0;right:0;bottom:var(--bar);height:2px;z-index:6;background:rgba(255,255,255,.06)}#bar{height:100%;width:0;background:var(--brass);opacity:.7}
+#ctl{position:fixed;right:1.6vw;bottom:calc(var(--bb) + 10px);z-index:6;display:flex;gap:6px}
+#ctl button,#menu,#lang,#peopleT{font-family:var(--f);background:rgba(14,10,7,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:3px;color:#d9cba8;border:1px solid rgba(201,162,90,.45);padding:4px 10px;font-size:13px;cursor:pointer;letter-spacing:.1em}
+#ctl button:hover,#menu:hover,#lang:hover,#peopleT:hover{background:rgba(201,162,90,.25)}
+body[data-kind=title] #keys,#keys.off{opacity:0}#keys{transition:opacity 1s;position:fixed;left:1.6vw;bottom:calc(var(--bb) + 12px);z-index:6;font-size:11px;letter-spacing:.15em;color:rgba(230,215,180,.55)}
+#barw{position:fixed;left:0;right:0;bottom:var(--bb);height:2px;z-index:6;background:rgba(255,255,255,.06)}#bar{height:100%;width:0;background:var(--brass);opacity:.7}
 /* 片頭 */
-#title{position:fixed;left:0;right:0;top:var(--bar);bottom:var(--bar);z-index:4;display:flex;flex-direction:column;justify-content:center;padding-left:7vw;opacity:0;pointer-events:none;transition:opacity 1.2s;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 45%,transparent 70%)}
-#title.on{opacity:1;pointer-events:auto;cursor:pointer}
-#title h1{margin:0;font-weight:normal;font-style:italic;font-size:clamp(40px,6vw,92px);color:#f1e4c2;letter-spacing:.02em;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-#title h2{margin:.2em 0 1.2em;font-weight:normal;font-style:italic;font-size:clamp(18px,2vw,30px);color:var(--brass)}
-#title p{margin:.25em 0;font-size:clamp(12px,1vw,15px);letter-spacing:.25em;color:#b9ab8c}
-#title .z{letter-spacing:.3em}
-#hint{margin-top:2.4em!important;color:#e9d9b0!important;animation:breathe 2.4s infinite}
-#hint.off{display:none}
+#title{position:fixed;left:0;right:0;top:var(--bar);bottom:var(--bb);z-index:4;display:flex;flex-direction:column;justify-content:center;padding-left:6vw;opacity:0;pointer-events:none;transition:opacity 1.2s}
+#title.on{opacity:1}
+#title .glass{pointer-events:auto;cursor:default;width:min(560px,88vw);max-height:calc(100% - 16px);overflow:auto;padding:24px 30px 20px;border:1px solid rgba(201,162,90,.4);border-radius:4px;
+ background:rgba(18,12,8,.58);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#title .glass,#people .glass{background:rgba(16,11,7,.94)}.bar{background:#000}#outline{background:rgba(14,10,7,.95)}}
+@media (prefers-reduced-transparency:reduce){.bar,#outline,#people .glass{background:#0b0806!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#title .glass,#about .glass{background:#120c08;backdrop-filter:none;-webkit-backdrop-filter:none}}
+#title h1{margin:0;font-weight:normal;font-style:italic;font-size:clamp(36px,4.6vw,72px);line-height:1.05;color:#f1e4c2;letter-spacing:.02em}
+#title h2{margin:.25em 0 .9em;font-weight:normal;font-style:italic;font-size:clamp(17px,1.6vw,24px);color:var(--brass)}
+#title .hook{margin:0 0 .7em;font-style:italic;font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:#f3e6c6}
+#title .blurb{margin:0 0 1em;font-size:clamp(14px,1.05vw,16px);line-height:1.65;color:#ddd0b0;letter-spacing:.01em}
+#title .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.1em;padding:0;list-style:none}
+#title .tags li{font-size:12px;letter-spacing:.08em;color:#e6d3a3;border:1px solid rgba(201,162,90,.45);border-radius:999px;padding:3px 10px}
+#title .by{margin:0 0 1.2em;font-size:12px;letter-spacing:.2em;color:#a89a7c}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choices .ch{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;font-family:var(--f);cursor:pointer;padding:9px 14px;min-height:56px;border-radius:5px;
+ border:1px solid rgba(201,162,90,.5);background:rgba(30,21,13,.45);color:#efe1bd;transition:background .25s,border-color .25s,transform .25s}
+.choices .ch:hover{background:rgba(201,162,90,.18);border-color:var(--brass);transform:translateY(-1px)}
+.choices .ch:focus-visible{outline:2px solid #f1e4c2;outline-offset:2px}
+.choices .ic{grid-row:1/3;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(201,162,90,.55);color:var(--brass);font-size:16px}
+.choices b{font-weight:normal;font-size:16px;letter-spacing:.04em}
+.choices small{font-size:12.5px;color:#b9ab8c;line-height:1.35;margin-top:2px}
+.choices .soon{opacity:.55;cursor:default;border-style:dashed}.choices .soon:hover{background:rgba(30,21,13,.45);transform:none;border-color:rgba(201,162,90,.5)}
+.cta button{font-family:var(--f);font-size:15px;letter-spacing:.06em;padding:10px 18px;min-height:44px;cursor:pointer;border-radius:3px;border:1px solid var(--brass);background:transparent;color:#efe1bd}
+.cta button.pri{background:var(--brass);color:#1d130a;border-color:var(--brass)}
+.cta button:hover{filter:brightness(1.12)}.cta button:focus-visible,#about button:focus-visible{outline:2px solid #f1e4c2;outline-offset:2px}
+body:not(.zh) .zh-only,body.zh .en-only{display:none!important}
+.zh-only{font-family:var(--zh)}
+/* 完整書介 */
+#about{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+#about.on{opacity:1;pointer-events:auto}
+#about .glass{position:relative;width:min(760px,94vw);max-height:88vh;overflow:auto;padding:34px 40px 30px;color:#e4d7b8;line-height:1.7;font-size:16px;border:1px solid rgba(201,162,90,.45);border-radius:4px;
+ background:rgba(18,12,8,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#about h3{margin:0 0 .2em;font-weight:normal;font-style:italic;font-size:30px;color:#f1e4c2}
+#about h4{margin:1.4em 0 .3em;font-weight:normal;color:var(--brass);letter-spacing:.08em;font-size:17px}
+#about p{margin:.5em 0}#about .q{font-style:italic;color:#f3e6c6;font-size:18px}
+#about ul{padding-left:1.2em;margin:.4em 0}#about li{margin:.35em 0}
+#about .x{position:absolute;top:10px;right:12px;width:40px;height:40px;font-size:22px;background:none;border:0;color:#d9cba8;cursor:pointer}
+#about .cta{margin-top:1.6em}
+/* 數學背景（七篇科普，中文） */
+#math{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s}
+#math.on{opacity:1;pointer-events:auto}
+#math .glass{position:relative;width:min(980px,96vw);height:90vh;display:flex;flex-direction:column;border:1px solid rgba(201,162,90,.45);border-radius:6px;color:#e9dcbc;
+ background:rgba(20,14,9,.8);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#math header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 56px 12px 22px;border-bottom:1px solid rgba(201,162,90,.25)}
+#math header .t{font-size:12px;letter-spacing:.35em;color:#a89a7c;margin-right:auto}
+#math header .lang{font-size:12.5px;color:#b9ab8c;font-style:italic}
+#math select{font-family:var(--zh);font-size:14px;min-height:36px;max-width:min(360px,60vw);padding:4px 10px;border:1px solid rgba(201,162,90,.55);border-radius:999px;background:rgba(14,10,7,.7);color:#e9dcbc;cursor:pointer}
+#math .x{position:absolute;top:8px;right:10px;width:40px;height:40px;font-size:22px;background:none;border:0;color:#d9cba8;cursor:pointer}
+#mathBody{flex:1;overflow:auto;padding:26px 6% 50px;font-family:var(--zh);font-size:16.5px;line-height:1.95;scroll-behavior:smooth}
+#mathBody>*{max-width:42em;margin-left:auto;margin-right:auto}
+#mathBody h1{text-align:center;font-weight:normal;font-size:clamp(24px,2.6vw,34px);color:#f1e4c2;margin:0 auto .2em}
+#mathBody .sub{text-align:center;color:var(--brass);font-family:var(--f);font-style:italic;margin:0 auto 1.4em}
+#mathBody .mtoc{list-style:none;padding:0;margin:1.4em auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mathBody .mtoc button{width:100%;text-align:left;font-family:var(--zh);font-size:15px;line-height:1.5;padding:10px 14px;min-height:52px;border:1px solid rgba(201,162,90,.4);border-radius:5px;background:rgba(30,21,13,.45);color:#ecdfbf;cursor:pointer}
+#mathBody .mtoc button:hover{background:rgba(201,162,90,.18);border-color:var(--brass)}
+#mathBody .mtoc span{display:block;font-size:12px;letter-spacing:.2em;color:var(--brass)}
+#mathBody .art{border-top:1px solid rgba(201,162,90,.3);margin-top:2.6em;padding-top:1.2em}
+#mathBody h2{font-weight:normal;font-size:clamp(21px,2vw,27px);color:#f1e4c2;line-height:1.45;margin:.4em 0 .6em;scroll-margin-top:10px}
+#mathBody h2 small{display:block;font-size:12.5px;letter-spacing:.35em;color:var(--brass)}
+#mathBody h3{font-weight:normal;font-size:18.5px;color:var(--brass);margin:1.8em 0 .5em;line-height:1.5}
+#mathBody h3.adv{border-left:3px solid #7fa3d6;padding-left:10px;color:#a9c2e6}
+#mathBody h3.note{border-left:3px solid var(--brass);padding-left:10px}
+#mathBody p{margin:.7em 0}#mathBody strong{color:#f6ead0}#mathBody em{color:#cdbf9e}
+#mathBody ol,#mathBody ul{padding-left:1.5em}#mathBody li{margin:.35em 0}
+#mathBody blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid rgba(201,162,90,.6);background:rgba(201,162,90,.08);color:#f0e3c3}
+#mathBody table{border-collapse:collapse;margin:1em auto;font-size:15px;line-height:1.6;display:block;overflow-x:auto;max-width:100%;width:max-content}
+#mathBody th,#mathBody td{border:1px solid rgba(201,162,90,.35);padding:6px 12px;text-align:left;vertical-align:top}
+#mathBody th{background:rgba(201,162,90,.14);color:#f1e4c2;font-weight:normal}
+#mathBody .eq{margin:1em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;color:#f6ead0}
+#mathBody .eq .katex-display{margin:.2em 0}#mathBody .katex{font-size:1.12em}
+#mathBody figure{margin:1.6em auto;text-align:center}
+#mathBody figure img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:3px;background:#efe4cc;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#mathBody figcaption{margin-top:.6em;font-size:14px;color:#b9ab8c;font-style:italic}
+#mathBody .mend{text-align:center;color:#a89a7c;letter-spacing:.3em;font-size:13px;margin-top:3em}
+#mathBody .totop{display:block;margin:1em auto 0;font-family:var(--zh);font-size:14px;padding:8px 16px;border:1px solid rgba(201,162,90,.5);border-radius:999px;background:transparent;color:#d9cba8;cursor:pointer}
+@media (max-width:820px){#math .glass{height:92vh}#math header{padding:12px 50px 10px 14px}#mathBody{padding:18px 18px 34px;font-size:16px}#mathBody .mtoc{grid-template-columns:1fr}#math header .lang{display:none}}
+.choices .ch:last-child:nth-child(odd){grid-column:1/-1}
+/* QR code（只在桌機大螢幕的開場顯示） */
+#qr{position:fixed;right:2.2vw;top:calc(var(--bar) + 18px);z-index:5;width:150px;padding:10px 10px 8px;text-align:center;border:1px solid rgba(201,162,90,.45);border-radius:6px;
+ background:rgba(22,15,10,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity 1.2s;display:none}
+#qr .code{width:128px;height:128px;margin:0 auto;padding:6px;background:#fff;border-radius:3px}
+#qr p{margin:8px 0 0;font-size:13px;line-height:1.4;color:#e4d7b8;letter-spacing:.05em}
+@media (min-width:900px) and (min-height:560px){#qr{display:block}body[data-kind=title] #qr{opacity:1}}
+/* 劇透停點 */
+#gate{position:fixed;left:0;right:0;top:var(--bar);bottom:var(--bb);z-index:4;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .8s}
+#gate.on{opacity:1}
+#gate .glass{pointer-events:auto;width:min(560px,90vw);padding:28px 30px 24px;text-align:center;border:1px solid rgba(201,162,90,.45);border-radius:6px;color:#e4d7b8;
+ background:rgba(22,15,10,.5);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#gate .k{font-size:12px;letter-spacing:.45em;color:#a89a7c;margin:0 0 10px}
+#gate h3{margin:0 0 .5em;font-weight:normal;font-style:italic;font-size:clamp(22px,2.2vw,30px);color:#f1e4c2}
+#gate p{margin:0 0 1.3em;line-height:1.7;font-size:15.5px}
+#gate .cta{justify-content:center}
+/* 試讀 */
+#read{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+#read.on{opacity:1;pointer-events:auto}
+#read .glass{position:relative;width:min(1080px,96vw);height:90vh;display:flex;flex-direction:column;border:1px solid rgba(201,162,90,.45);border-radius:6px;color:#e9dcbc;
+ background:rgba(20,14,9,.72);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#read header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 56px 12px 22px;border-bottom:1px solid rgba(201,162,90,.25)}
+#read header .t{font-size:12px;letter-spacing:.35em;color:#a89a7c;margin-right:auto}
+#read .seg{display:flex;border:1px solid rgba(201,162,90,.45);border-radius:999px;overflow:hidden}
+#read .seg button{font-family:var(--f);font-size:14px;min-height:36px;padding:4px 14px;border:0;background:transparent;color:#d9cba8;cursor:pointer}
+#read .seg button[aria-pressed=true]{background:var(--brass);color:#1d130a}
+#read .x{position:absolute;top:8px;right:10px;width:40px;height:40px;font-size:22px;background:none;border:0;color:#d9cba8;cursor:pointer}
+#readBody{flex:1;overflow:auto;padding:26px 6% 40px}
+#readBody h3{margin:0;text-align:center;font-weight:normal;font-style:italic;font-size:clamp(24px,2.4vw,34px);color:#f1e4c2}
+#readBody .place{text-align:center;color:var(--brass);margin:.3em 0 1.6em;font-style:italic}
+#readBody .pp{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0 0 1.05em}
+#readBody .pp p{margin:0;line-height:1.85;font-size:16.5px}
+#readBody .pp p.z{font-family:var(--zh);font-size:16px;line-height:1.95;color:#dccfae}
+#readBody.m-en .pp,#readBody.m-zh .pp{grid-template-columns:1fr;max-width:40em;margin-left:auto;margin-right:auto}
+#readBody.m-en p.z,#readBody.m-zh p.e{display:none}
+#readBody .endnote{text-align:center;margin:2.4em 0 0;color:#a89a7c;letter-spacing:.3em;font-size:13px}
+#readBody .cta{justify-content:center;margin-top:1.2em}
+#readBody .ornament{text-align:center;color:var(--brass);margin:1.6em 0}
+@media (max-width:820px){#readBody .pp{grid-template-columns:1fr;gap:.5em}#readBody.m-both .pp p.z{border-left:2px solid rgba(201,162,90,.35);padding-left:10px}#read .glass{height:92vh}#read header{padding:12px 50px 10px 14px}#readBody{padding:18px 18px 30px}}
+/* 日光鏡 */
+#helio{position:fixed;inset:0;z-index:9;background:#0b0806;display:none;color:#e9dcbc}
+#helio.on{display:block}
+#helio canvas.hc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#helio .hbar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(10,7,5,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,90,.25)}
+#helio .hbar h3{margin:0 auto 0 0;font-weight:normal;font-style:italic;font-size:20px;color:#f1e4c2}
+#helio .seg{display:flex;border:1px solid rgba(201,162,90,.45);border-radius:999px;overflow:hidden}
+#helio .seg button{white-space:nowrap;font-family:var(--f);font-size:14px;min-height:36px;padding:4px 14px;border:0;background:transparent;color:#d9cba8;cursor:pointer}
+#helio .seg button[aria-pressed=true]{background:var(--brass);color:#1d130a}
+#helio .hx{width:40px;height:40px;font-size:22px;background:none;border:0;color:#d9cba8;cursor:pointer}
+#helio .gl{background:rgba(20,14,9,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(201,162,90,.4);border-radius:6px}
+#hProto,#hSim{position:absolute;inset:0;display:none}#hProto.on,#hSim.on{display:block}
+#hInfo{position:absolute;right:16px;top:70px;bottom:16px;width:min(360px,40vw);overflow:auto;padding:18px 20px;z-index:2}
+#hInfo h4{margin:0 0 .3em;font-weight:normal;font-style:italic;font-size:22px;color:#f1e4c2}
+#hInfo p{margin:.45em 0;line-height:1.7;font-size:14.5px}
+#hInfo .parts{list-style:none;margin:.8em 0;padding:0;counter-reset:p}
+#hInfo .parts li{counter-increment:p;margin:0 0 6px}
+#hInfo .parts button{width:100%;text-align:left;font-family:var(--f);font-size:14.5px;padding:8px 10px;border-radius:4px;border:1px solid rgba(201,162,90,.3);background:rgba(30,21,13,.4);color:#efe1bd;cursor:pointer}
+#hInfo .parts button::before{content:counter(p);display:inline-flex;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--brass);color:#1d130a;font-size:12px;align-items:center;justify-content:center}
+#hInfo .parts button[aria-pressed=true]{border-color:var(--brass);background:rgba(201,162,90,.2)}
+#hInfo .desc{min-height:5em;padding:10px 12px;border-left:2px solid var(--brass);background:rgba(0,0,0,.18);font-size:14.5px;line-height:1.7}
+#hInfo .fact{font-size:13px;color:#b9ab8c}
+#hViews{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - min(360px,40vw) - 48px)}
+#hViews button{font-family:var(--f);font-size:13.5px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid rgba(201,162,90,.45);background:rgba(20,14,9,.6);color:#d9cba8;cursor:pointer}
+#hViews button[aria-pressed=true]{background:var(--brass);color:#1d130a}
+#hHint{position:absolute;left:16px;top:70px;z-index:2;font-size:12.5px;color:#b9ab8c;padding:6px 10px}
+.hs{position:absolute;z-index:2;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #f1e4c2;background:rgba(201,162,90,.85);color:#1d130a;font-size:12px;font-family:var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(201,162,90,.25)}
+.hs.on{animation:hsP 1.2s infinite}@keyframes hsP{50%{box-shadow:0 0 0 10px rgba(201,162,90,0)}}
+/* 山頂操作 */
+#hScope{position:absolute;right:16px;top:70px;z-index:2;width:min(300px,38vw);padding:10px;text-align:center}
+#hScope canvas{width:100%;aspect-ratio:1;display:block;border-radius:50%;background:#000}
+#hScope .cap{font-size:12.5px;color:#b9ab8c;margin-top:6px;line-height:1.4}
+#hCtl{position:absolute;left:16px;bottom:16px;z-index:2;width:min(460px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;padding:14px 16px}
+#hCtl .step{font-size:12px;letter-spacing:.3em;color:var(--brass);margin-bottom:4px}
+#hCtl .msg{font-size:15px;line-height:1.6;margin:0 0 10px;min-height:3.2em}
+#hCtl .row{display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;align-items:center;margin:6px 0}
+#hCtl label{font-size:13.5px;color:#d9cba8}
+#hCtl input[type=range]{width:100%;accent-color:#c9a25a;height:28px}
+#hCtl .fine{display:flex;gap:4px}#hCtl .fine button,#hCtl .tools button{font-family:var(--f);min-width:34px;min-height:34px;border-radius:4px;border:1px solid rgba(201,162,90,.45);background:rgba(30,21,13,.5);color:#efe1bd;cursor:pointer;font-size:14px}
+#hCtl .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:#b9ab8c}
+#hCtl .tools button[aria-pressed=true]{background:var(--brass);color:#1d130a}
+#hCtl .meter{font-size:13.5px;margin-top:8px;color:#e9dcbc}
+#hCtl .meter b{color:#f3d58a;font-weight:normal}
+#hCtl .grp{border-top:1px solid rgba(201,162,90,.2);padding-top:8px;margin-top:8px}
+#hCtl .grp.dim{pointer-events:none}#hCtl .grp.dim .row{opacity:.4}
+#gMir .lock{display:none;margin:2px 0 6px;font-size:13px;color:#e9c98a}#gMir.dim .lock{display:block}#gMir.dim .row{opacity:.45}#hPatch{position:absolute;z-index:1;transform:translate(14px,-50%);pointer-events:none;color:#ffe3a0;font-size:13px;text-shadow:0 1px 3px #000,0 0 6px #000;display:none;white-space:nowrap}#hBk{position:absolute;z-index:1;transform:translate(-50%,-100%);margin-top:-10px;pointer-events:none;color:#fff6e0;font-size:14px;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #000;display:none;white-space:nowrap}#hBk b{display:block;font-weight:normal;letter-spacing:.05em}#hBk i{display:block;font-style:normal;font-size:18px;line-height:1;animation:bkB 1.4s ease-in-out infinite}@keyframes bkB{50%{transform:translateY(5px)}}#hQuote{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:2;max-width:min(620px,90vw);padding:10px 16px;font-style:italic;text-align:center;font-size:15px;line-height:1.55;opacity:0;transition:opacity 1s;pointer-events:none}
+#hQuote.on{opacity:1}
+@media (max-width:820px){#hInfo{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:40vh;z-index:3}#hViews{left:10px;top:64px;bottom:auto;max-width:none}#hHint{display:none}
+ #hScope{right:10px;top:60px;width:42vw;padding:6px}#hCtl{left:8px;right:8px;bottom:8px;width:auto;max-height:46vh;padding:10px 12px}#hQuote{left:10px;top:66px;bottom:auto;transform:none;max-width:calc(58vw - 26px);font-size:13px;padding:8px 10px;text-align:left}#helio .hbar h3{font-size:16px;white-space:nowrap}#helio .hbar .yr{display:none}#helio .seg button{padding:4px 10px;font-size:13px}#helio .hbar{padding:8px 10px;gap:8px}}
+/* 人物介紹 */
+#people{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s}
+#people.on{opacity:1;pointer-events:auto}
+#people .glass{position:relative;width:min(900px,94vw);max-height:90vh;overflow:auto;padding:26px 34px 22px;color:#e4d7b8;border:1px solid rgba(201,162,90,.45);border-radius:6px;
+ background:rgba(22,15,10,.5);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.12)}
+#people .x{position:absolute;top:8px;right:10px;width:40px;height:40px;font-size:22px;background:none;border:0;color:#d9cba8;cursor:pointer;z-index:2}
+#people .k{font-size:12px;letter-spacing:.45em;color:#a89a7c;text-align:center;margin:0 0 14px}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.tabs button{font-family:var(--f);font-size:15px;min-height:40px;padding:6px 18px;border-radius:999px;border:1px solid rgba(201,162,90,.45);background:rgba(14,10,7,.35);color:#d9cba8;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brass);color:#1d130a;border-color:var(--brass)}
+.person{display:none;grid-template-columns:minmax(150px,240px) 1fr;gap:28px;align-items:center}
+.person.on{display:grid}
+.fig{text-align:center}
+.fig img{height:min(46vh,360px);max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.ages{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.ages button{font-family:var(--f);font-size:13px;min-height:34px;padding:4px 10px;border-radius:3px;border:1px solid rgba(201,162,90,.4);background:transparent;color:#cdbf9f;cursor:pointer}
+.ages button[aria-pressed=true]{background:rgba(201,162,90,.28);color:#f1e4c2}
+.figcap{font-size:13px;color:#b9ab8c;margin-top:6px;min-height:2.6em;line-height:1.4}
+.person h3{margin:0;font-weight:normal;font-style:italic;font-size:clamp(28px,3vw,40px);color:#f1e4c2}
+.person .role{margin:.2em 0 .8em;color:var(--brass);letter-spacing:.06em;font-size:15px}
+.person .q{margin:0 0 .9em;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c6;border-left:2px solid var(--brass);padding-left:12px}
+.person .q small{display:block;font-style:normal;font-size:12px;color:#a89a7c;margin-top:3px}
+.person p{margin:.4em 0;line-height:1.7;font-size:15.5px}
+.person dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:.9em 0 0;font-size:14px}
+.person dt{color:#a89a7c;letter-spacing:.08em}.person dd{margin:0;color:#e4d7b8}
+.pnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.pnav button{font-family:var(--f);font-size:14px;min-height:40px;padding:6px 14px;border-radius:3px;border:1px solid rgba(201,162,90,.45);background:rgba(14,10,7,.35);color:#d9cba8;cursor:pointer}
+.pnav span{font-size:13px;letter-spacing:.2em;color:#a89a7c}
+#people button:focus-visible{outline:2px solid #f1e4c2;outline-offset:2px}
+/* 結尾的下一步 */
+#endCta{margin-top:2.2em;opacity:0;transition:opacity 1.5s;text-align:center;pointer-events:none}
+#endCta.on{opacity:1;pointer-events:auto}
+#endCta p{margin:0 0 1em;font-size:clamp(14px,1.2vw,18px);color:#efe1bd;text-shadow:0 0 6px #000,0 0 14px #000,0 2px 20px #000}
+#endCta .cta{justify-content:center}
+#endCta .cta button{background:rgba(14,10,7,.6)}#endCta .cta button.pri{background:var(--brass)}
+#end .authors{margin-top:1.4em;font-size:12px;letter-spacing:.25em;color:#a89a7c}
+/* 手機直向：提示轉橫向 */
+#rot{position:fixed;left:50%;top:calc(var(--bar) + 10px);transform:translateX(-50%);z-index:7;padding:6px 14px;font-size:13px;color:#efe1bd;background:rgba(18,12,8,.85);border:1px solid rgba(201,162,90,.45);border-radius:999px;white-space:nowrap;display:none;transition:opacity 1s}
+#rot.off{opacity:0;pointer-events:none}
 @keyframes breathe{50%{opacity:.35}}
 /* 章名卡（全黑） */
 #card{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s}
@@ -63,7 +267,7 @@
 #end2 small{display:block;font-style:normal;font-family:var(--zh);font-size:.32em;letter-spacing:.5em;color:#b4a581}
 #end1.on,#end2.on{opacity:1}
 /* 目錄 */
-#outline{position:fixed;top:var(--bar);right:0;bottom:var(--bar);width:min(380px,90vw);z-index:7;background:rgba(14,10,7,.94);border-left:1px solid rgba(201,162,90,.35);overflow:auto;transform:translateX(100%);transition:transform .4s;padding:14px 0}
+#outline{position:fixed;top:var(--bar);right:0;bottom:var(--bb);width:min(380px,90vw);z-index:7;background:rgba(14,10,7,.62);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border-left:1px solid rgba(201,162,90,.35);overflow:auto;transform:translateX(100%);transition:transform .4s;padding:14px 0}
 #outline.on{transform:none}
 #outline ol{list-style:none;margin:0;padding:0}
 #outline li{padding:7px 22px;cursor:pointer;font-size:14px;color:#d8c9a6;border-left:3px solid transparent}
@@ -76,28 +280,214 @@
 #loader.off{opacity:0;pointer-events:none}
 #loader i{display:block;width:6px;height:16px;border-radius:50% 50% 40% 40%;background:radial-gradient(#fff6d0,#ffb040 60%,transparent 70%);margin-bottom:18px;animation:fl .18s infinite alternate}
 @keyframes fl{to{transform:scale(1.15,.9)}}
+#peopleT .short{display:none}
+@media (hover:none),(max-width:820px){#keys{display:none}}
+@media (max-width:820px){#peopleT .long{display:none}#peopleT .short{display:inline}}
+@media (max-width:820px){#topbar .wide{display:none}#topbar{padding:0 10px;font-size:11px;letter-spacing:.18em}#meta{font-size:11px;letter-spacing:.02em;text-align:center;line-height:1.3}#topbar>span:last-child{white-space:nowrap}
+ #ctl button{min-width:40px;min-height:36px}}
+@media (max-aspect-ratio:1/1){:root{--bar:8vh;--bb:22vh}#stage{top:var(--bar);bottom:var(--bb)}
+ #sub{font-size:15px;line-height:1.5;max-width:94vw;max-height:calc(var(--bb) - 12px);overflow:auto}#botbar{align-items:flex-start;padding-top:10px}
+ #title{padding:0 4vw;justify-content:flex-start;padding-top:3vh}#title .glass{padding:20px 20px 18px;width:92vw}
+ #rot{display:block}.choices{gap:8px}.choices .ch{padding:10px;column-gap:8px}.choices .ic{width:28px;height:28px;font-size:14px}.choices b{font-size:15px}.choices small{font-size:11.5px}#title .blurb{font-size:14px;line-height:1.6;margin-bottom:.8em}#title .tags{margin-bottom:.8em}#title .by{margin-bottom:.9em}
+ #recap{width:94vw;padding:1.4em 1.1em 1.2em;max-height:calc(100vh - var(--bar) - var(--bb));overflow:auto}#recapT td.b{display:none}#recapT td.a{width:auto;white-space:normal}
+ #cardEn{letter-spacing:.3em;font-size:22px;text-align:center}
+ #end{padding:0 6vw}body[data-kind=title] #ctl{display:none}#about .glass{padding:28px 22px 22px}#people .glass{padding:22px 16px 16px}.person{grid-template-columns:1fr;gap:10px}.fig img{height:30vh}.person h3{text-align:center}.person .role{text-align:center}#about h3{font-size:24px}}
+@media (max-height:500px){:root{--bb:19vh}#sub{font-size:14px;line-height:1.45}#title .blurb{display:none}#title .glass{padding:16px 20px}#title h1{font-size:34px}#title h2{margin-bottom:.5em}}
 </style>
+<style>__KATEX_CSS__</style>
 </head>
 <body>
 <div id="stage"></div>
 <div id="loader"><i></i>lighting the candle…</div>
-<div id="topbar" class="bar"><span>TWO RIGHT ANGLES <b>·</b> THE STORY AT A GLANCE</span><span id="meta"></span><span><button id="lang">中文</button> <button id="menu">☰</button></span></div>
+<div id="topbar" class="bar"><span>TWO RIGHT ANGLES<span class="wide"> <b>·</b> THE STORY AT A GLANCE</span></span><span id="meta"></span><span><button id="peopleT"><span class="en-only"><span class="long">Characters</span><span class="short">Cast</span></span><span class="zh-only">人物</span></button> <button id="lang">中文</button> <button id="menu">☰</button></span></div>
 <div id="botbar" class="bar"><div id="sub"></div></div>
 <div id="barw"><div id="bar"></div></div>
 <div id="keys">← → page · space film · T contents · S summary · L 中文/EN</div>
 <div id="ctl"><button id="prevB">‹</button><button id="play">▶</button><button id="nextB">›</button></div>
 <div id="title">
+ <div class="glass" role="region" aria-label="About the novel">
   <h1>Two Right Angles</h1>
-  <h2>Fourteen Seconds of Doubt</h2>
-  <p>THE STORY AT A GLANCE</p>
-  <p class="z">兩直角　·　故事簡介</p>
-  <p>Hong-Ren Tsai · Hung-Wei Hsu</p>
-  <p id="hint">Click to open the book</p>
+  <h2><span class="en-only">Fourteen Seconds of Doubt</span><span class="zh-only">兩直角 · 十四秒的懷疑</span></h2>
+  <p class="hook en-only">“Do the three angles of a triangle always make two right angles?”</p>
+  <p class="hook zh-only">「三角形的三個角加起來，一定是兩直角嗎？」</p>
+  <p class="blurb en-only">Göttingen, 1821. An artillery officer named Winkel joins Gauss’s survey of Hanover and is handed a mirror the size of a visiting card, to send sunlight from one mountaintop to the next. Together they measure one great triangle, and its angles come to 180° 0′ 14.211″. Thirty-nine years later, Winkel finally understands what Gauss knew, and why he never said it.</p>
+  <p class="blurb zh-only">1821 年，哥廷根。砲兵軍官 Winkel 加入高斯的漢諾威大地測量，拿到一面名片大小的鏡子，要把陽光從一座山頂送到另一座山頂。他們一起量了一個巨大的三角形，三個角加起來是 180° 0′ 14.211″。三十九年後，Winkel 才明白當年高斯知道什麼，又為什麼從沒說出口。</p>
+  <ul class="tags en-only"><li>Historical novel of mathematics</li><li>Told as a memoir</li><li>A quiet teacher–student story</li><li>No formulas needed</li></ul>
+  <ul class="tags zh-only"><li>數學史歷史小說</li><li>回憶錄體</li><li>安靜的師生故事</li><li>不必先懂公式</li></ul>
+  <p class="by">Hong-Ren Tsai · Hung-Wei Hsu</p>
+  <div class="choices" role="group" aria-label="Where would you like to start?">
+   <button class="ch" id="aboutB"><span class="ic">❦</span><b><span class="en-only">About the novel</span><span class="zh-only">小說簡介</span></b><small><span class="en-only">What kind of book this is</span><span class="zh-only">這是一本什麼樣的書</span></small></button>
+   <button class="ch" id="readB"><span class="ic">✎</span><b><span class="en-only">Preview</span><span class="zh-only">試讀預覽</span></b><small><span class="en-only">Prologue &amp; Chapter 1, EN | 中文</span><span class="zh-only">序章與第一章，中英對照</span></small></button>
+   <button class="ch" id="mathB"><span class="ic">△</span><b><span class="en-only">Mathematical background</span><span class="zh-only">數學背景</span></b><small><span class="en-only">Seven essays with proofs, in Chinese</span><span class="zh-only">七篇科普短文，附證明與圖</span></small></button>
+   <button class="ch" id="watchB"><span class="ic">▶</span><b><span class="en-only">The story, animated</span><span class="zh-only">情節介紹</span></b><small><span class="en-only">3D pop-up book · <span class="mins"></span> min</span><span class="zh-only">約 <span class="mins"></span> 分鐘的 3D 立體書動畫</span></small></button>
+   <button class="ch" id="helioB"><span class="ic">✦</span><b><span class="en-only">The heliotrope</span><span class="zh-only">日光鏡 Heliotrope</span></b><small><span class="en-only">Turn it in 3D, then aim it from the summit</span><span class="zh-only">3D 原型，到山頂親手操作</span></small></button>
+  </div>
+  <p id="hint" class="off"></p>
+ </div>
 </div>
+<div id="qr" aria-hidden="true"><div class="code"><svg role="img" aria-label="QR code" width="100%" height="100%" version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><rect width="41" height="41" fill="#fff"/><path fill="#111" d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM10,2H11V3H10zM11,2H12V3H11zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM23,2H24V3H23zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM13,3H14V4H13zM14,3H15V4H14zM17,3H18V4H17zM18,3H19V4H18zM19,3H20V4H19zM20,3H21V4H20zM22,3H23V4H22zM23,3H24V4H23zM27,3H28V4H27zM28,3H29V4H28zM30,3H31V4H30zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM20,4H21V5H20zM22,4H23V5H22zM23,4H24V5H23zM26,4H27V5H26zM27,4H28V5H27zM28,4H29V5H28zM29,4H30V5H29zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM12,5H13V6H12zM15,5H16V6H15zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM22,5H23V6H22zM23,5H24V6H23zM27,5H28V6H27zM29,5H30V6H29zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM13,6H14V7H13zM16,6H17V7H16zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM27,6H28V7H27zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM13,7H14V8H13zM15,7H16V8H15zM18,7H19V8H18zM19,7H20V8H19zM20,7H21V8H20zM22,7H23V8H22zM23,7H24V8H23zM25,7H26V8H25zM26,7H27V8H26zM28,7H29V8H28zM30,7H31V8H30zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM16,9H17V10H16zM18,9H19V10H18zM21,9H22V10H21zM23,9H24V10H23zM27,9H28V10H27zM2,10H3V11H2zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM17,10H18V11H17zM18,10H19V11H18zM20,10H21V11H20zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM26,10H27V11H26zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM34,10H35V11H34zM36,10H37V11H36zM37,10H38V11H37zM38,10H39V11H38zM3,11H4V12H3zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM11,11H12V12H11zM14,11H15V12H14zM15,11H16V12H15zM19,11H20V12H19zM22,11H23V12H22zM24,11H25V12H24zM28,11H29V12H28zM29,11H30V12H29zM33,11H34V12H33zM34,11H35V12H34zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM23,12H24V13H23zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM32,12H33V13H32zM33,12H34V13H33zM36,12H37V13H36zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM7,13H8V14H7zM10,13H11V14H10zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM17,13H18V14H17zM19,13H20V14H19zM20,13H21V14H20zM28,13H29V14H28zM29,13H30V14H29zM31,13H32V14H31zM33,13H34V14H33zM35,13H36V14H35zM36,13H37V14H36zM37,13H38V14H37zM38,13H39V14H38zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM21,14H22V15H21zM28,14H29V15H28zM31,14H32V15H31zM32,14H33V15H32zM35,14H36V15H35zM38,14H39V15H38zM4,15H5V16H4zM7,15H8V16H7zM9,15H10V16H9zM10,15H11V16H10zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM19,15H20V16H19zM20,15H21V16H20zM25,15H26V16H25zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM35,15H36V16H35zM2,16H3V17H2zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM11,16H12V17H11zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM19,16H20V17H19zM21,16H22V17H21zM23,16H24V17H23zM24,16H25V17H24zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM34,16H35V17H34zM35,16H36V17H35zM36,16H37V17H36zM37,16H38V17H37zM38,16H39V17H38zM2,17H3V18H2zM3,17H4V18H3zM5,17H6V18H5zM6,17H7V18H6zM12,17H13V18H12zM17,17H18V18H17zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM25,17H26V18H25zM30,17H31V18H30zM32,17H33V18H32zM33,17H34V18H33zM35,17H36V18H35zM36,17H37V18H36zM37,17H38V18H37zM38,17H39V18H38zM2,18H3V19H2zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM32,18H33V19H32zM36,18H37V19H36zM37,18H38V19H37zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM6,19H7V20H6zM9,19H10V20H9zM12,19H13V20H12zM15,19H16V20H15zM18,19H19V20H18zM20,19H21V20H20zM22,19H23V20H22zM23,19H24V20H23zM25,19H26V20H25zM26,19H27V20H26zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM33,19H34V20H33zM5,20H6V21H5zM8,20H9V21H8zM12,20H13V21H12zM15,20H16V21H15zM17,20H18V21H17zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM27,20H28V21H27zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM33,20H34V21H33zM35,20H36V21H35zM36,20H37V21H36zM38,20H39V21H38zM2,21H3V22H2zM7,21H8V22H7zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM31,21H32V22H31zM32,21H33V22H32zM35,21H36V22H35zM38,21H39V22H38zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM7,22H8V23H7zM8,22H9V23H8zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM15,22H16V23H15zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM28,22H29V23H28zM29,22H30V23H29zM32,22H33V23H32zM33,22H34V23H33zM34,22H35V23H34zM3,23H4V24H3zM4,23H5V24H4zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM28,23H29V24H28zM29,23H30V24H29zM30,23H31V24H30zM31,23H32V24H31zM34,23H35V24H34zM36,23H37V24H36zM4,24H5V25H4zM8,24H9V25H8zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM15,24H16V25H15zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM20,24H21V25H20zM22,24H23V25H22zM24,24H25V25H24zM25,24H26V25H25zM29,24H30V25H29zM32,24H33V25H32zM33,24H34V25H33zM35,24H36V25H35zM38,24H39V25H38zM3,25H4V26H3zM6,25H7V26H6zM7,25H8V26H7zM9,25H10V26H9zM10,25H11V26H10zM12,25H13V26H12zM13,25H14V26H13zM16,25H17V26H16zM17,25H18V26H17zM19,25H20V26H19zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM30,25H31V26H30zM32,25H33V26H32zM33,25H34V26H33zM34,25H35V26H34zM35,25H36V26H35zM36,25H37V26H36zM37,25H38V26H37zM5,26H6V27H5zM7,26H8V27H7zM8,26H9V27H8zM11,26H12V27H11zM12,26H13V27H12zM17,26H18V27H17zM18,26H19V27H18zM19,26H20V27H19zM20,26H21V27H20zM21,26H22V27H21zM23,26H24V27H23zM25,26H26V27H25zM26,26H27V27H26zM29,26H30V27H29zM30,26H31V27H30zM32,26H33V27H32zM33,26H34V27H33zM37,26H38V27H37zM38,26H39V27H38zM2,27H3V28H2zM5,27H6V28H5zM12,27H13V28H12zM14,27H15V28H14zM15,27H16V28H15zM18,27H19V28H18zM19,27H20V28H19zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM31,27H32V28H31zM34,27H35V28H34zM35,27H36V28H35zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM10,28H11V29H10zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM15,28H16V29H15zM16,28H17V29H16zM18,28H19V29H18zM19,28H20V29H19zM21,28H22V29H21zM22,28H23V29H22zM26,28H27V29H26zM27,28H28V29H27zM29,28H30V29H29zM31,28H32V29H31zM32,28H33V29H32zM35,28H36V29H35zM36,28H37V29H36zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM5,29H6V30H5zM16,29H17V30H16zM17,29H18V30H17zM22,29H23V30H22zM24,29H25V30H24zM25,29H26V30H25zM31,29H32V30H31zM32,29H33V30H32zM34,29H35V30H34zM36,29H37V30H36zM37,29H38V30H37zM38,29H39V30H38zM2,30H3V31H2zM7,30H8V31H7zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM11,30H12V31H11zM13,30H14V31H13zM14,30H15V31H14zM16,30H17V31H16zM18,30H19V31H18zM20,30H21V31H20zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM38,30H39V31H38zM10,31H11V32H10zM12,31H13V32H12zM15,31H16V32H15zM16,31H17V32H16zM17,31H18V32H17zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM24,31H25V32H24zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM36,31H37V32H36zM38,31H39V32H38zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM10,32H11V33H10zM13,32H14V33H13zM15,32H16V33H15zM16,32H17V33H16zM17,32H18V33H17zM18,32H19V33H18zM21,32H22V33H21zM23,32H24V33H23zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM27,32H28V33H27zM28,32H29V33H28zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM18,33H19V34H18zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM24,33H25V34H24zM27,33H28V34H27zM30,33H31V34H30zM34,33H35V34H34zM37,33H38V34H37zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM17,34H18V35H17zM23,34H24V35H23zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM37,34H38V35H37zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM13,35H14V36H13zM18,35H19V36H18zM19,35H20V36H19zM20,35H21V36H20zM25,35H26V36H25zM27,35H28V36H27zM28,35H29V36H28zM30,35H31V36H30zM32,35H33V36H32zM35,35H36V36H35zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM11,36H12V37H11zM13,36H14V37H13zM15,36H16V37H15zM16,36H17V37H16zM17,36H18V37H17zM18,36H19V37H18zM21,36H22V37H21zM22,36H23V37H22zM24,36H25V37H24zM25,36H26V37H25zM34,36H35V37H34zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM12,37H13V38H12zM13,37H14V38H13zM15,37H16V38H15zM16,37H17V38H16zM18,37H19V38H18zM19,37H20V38H19zM21,37H22V38H21zM22,37H23V38H22zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM35,37H36V38H35zM36,37H37V38H36zM37,37H38V38H37zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM17,38H18V39H17zM19,38H20V39H19zM22,38H23V39H22zM26,38H27V39H26zM29,38H30V39H29zM30,38H31V39H30zM33,38H34V39H33zM35,38H36V39H35zM36,38H37V39H36zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><p><span class="en-only">Scan to watch on your phone</span><span class="zh-only">用手機掃描觀看</span></p></div>
+<div id="rot"><span class="en-only">Turn your phone sideways for the best view</span><span class="zh-only">手機轉橫向觀看效果最好</span></div>
 <div id="card"><div id="cardEn"></div><div id="cardZh"></div><div class="orn"></div><div id="cardAng"></div><div id="cardSub"></div></div>
 <div id="recap"><div id="recapK">THE STORY SO FAR</div><div id="recapH"></div><table id="recapT"></table></div>
-<div id="end"><div id="end1">The three angles of a triangle are equal to two right angles.<small>三角形的三個角，等於兩直角。</small></div><div id="end2">Approximately.<small>近似地</small></div></div>
+<div id="end"><div id="end1">The three angles of a triangle are equal to two right angles.<small>三角形的三個角，等於兩直角。</small></div><div id="end2">Approximately.<small>近似地</small></div>
+ <div id="endCta">
+  <p class="en-only">That was the story at a glance. The novel tells it in full, from the first station to the last.</p>
+  <p class="zh-only">以上是故事簡介。小說會從第一個測站到最後一個測站，把這段故事完整說完。</p>
+  <div class="cta">
+   <button class="pri" id="endReadB"><span class="en-only">Read the opening chapters</span><span class="zh-only">試讀序章與第一章</span></button>
+   <button id="endAboutB"><span class="en-only">About the novel</span><span class="zh-only">關於這本小說</span></button>
+   <button id="againB"><span class="en-only">↺ Watch again</span><span class="zh-only">↺ 從頭再看</span></button>
+  </div>
+  <div class="authors">Two Right Angles · Hong-Ren Tsai · Hung-Wei Hsu</div>
+ </div>
+</div>
 <div id="outline"></div>
+<div id="gate"><div class="glass" role="region" aria-label="Spoiler warning">
+ <p class="k"><span class="en-only">SPOILER AHEAD</span><span class="zh-only">前 方 有 雷</span></p>
+ <h3 class="en-only">Keep the ending for the novel?</h3><h3 class="zh-only">要把結局留到小說裡嗎？</h3>
+ <p class="en-only">Part the Third and the Epilogue tell how the triangle closes, what Gauss finally says by the fire, and what the letter of 1860 reveals. If you plan to read the novel, you may want to stop here.</p>
+ <p class="zh-only">第三部和尾聲會揭曉三角形最後量出的結果、高斯在爐火邊說了什麼，以及 1860 年那封信的內容。如果你打算讀小說，可以在這裡停下來。</p>
+ <div class="cta">
+  <button class="pri" id="gateStop"><span class="en-only">Stop here · read the opening</span><span class="zh-only">停在這裡，先試讀小說</span></button>
+  <button id="gateGo"><span class="en-only">Show me the ending ›</span><span class="zh-only">繼續看結局 ›</span></button>
+ </div>
+</div></div>
+<div id="read" aria-hidden="true"><div class="glass" role="dialog" aria-modal="true" aria-label="Read the opening chapters">
+<button class="x" id="readX" aria-label="Close">×</button>
+<header><span class="t"><span class="en-only">READ THE OPENING</span><span class="zh-only">試 讀</span></span>
+ <div class="seg" role="group" aria-label="Chapter"><button data-c="prologue" aria-pressed="true"><span class="en-only">Prologue</span><span class="zh-only">序章</span></button><button data-c="ch1" aria-pressed="false"><span class="en-only">Chapter 1</span><span class="zh-only">第一章</span></button></div>
+ <div class="seg" role="group" aria-label="Language"><button data-m="both" aria-pressed="true">EN | 中</button><button data-m="en" aria-pressed="false">EN</button><button data-m="zh" aria-pressed="false">中文</button></div>
+</header>
+<div id="readBody" class="m-both"></div>
+</div></div>
+<div id="math" aria-hidden="true"><div class="glass" role="dialog" aria-modal="true" aria-label="Mathematical background">
+<button class="x" id="mathX" aria-label="Close">×</button>
+<header><span class="t"><span class="en-only">MATHEMATICAL BACKGROUND</span><span class="zh-only">數 學 背 景</span></span><span class="lang en-only">Essays in Chinese</span>
+ <select id="mathNav" aria-label="Jump to essay"><option value="0">目錄</option><option value="1">第一篇　用角度量出一個王國：三角測量</option><option value="2">第二篇　一面名片大小的鏡子：日光鏡的幾何</option><option value="3">第三篇　二十個證人：最小平方法與誤差</option><option value="4">第四篇　地球儀上的三個直角：球面角盈</option><option value="5">第五篇　少了 0.642 秒：一個數字能證明什麼</option><option value="6">第六篇　長度不能進入規則：Winkel 的證明錯在哪裡</option><option value="7">第七篇　空間的長度 k：角和小於兩直角的幾何</option></select>
+</header>
+<div id="mathBody"></div>
+</div></div>
+<template id="mathTpl"><h1>兩直角的數學：七篇科普短文</h1><p class="sub">The mathematics behind Two Right Angles</p>__MATH_HTML__<button class="totop" data-m="0">↑ 回到目錄</button></template>
+<div id="helio" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Heliotrope">
+ <canvas class="hc" id="hCanvas"></canvas>
+ <div class="hbar"><h3><span class="en-only">The heliotrope, 1821</span><span class="zh-only">日光鏡 Heliotrope<span class="yr"> · 1821</span></span></h3>
+  <div class="seg"><button data-hm="proto" aria-pressed="true"><span class="en-only">3D model</span><span class="zh-only">3D 原型</span></button><button data-hm="sim" aria-pressed="false"><span class="en-only">On the summit</span><span class="zh-only">山頂操作</span></button></div>
+  <button class="hx" id="helioX" aria-label="Close">×</button></div>
+ <div id="hProto" class="on">
+  <div id="hHint" class="gl"><span class="en-only">Drag to turn · scroll or pinch to zoom</span><span class="zh-only">拖曳旋轉 · 滾輪或雙指縮放</span></div>
+  <div id="hViews"></div>
+  <div id="hInfo" class="gl">
+   <h4><span class="en-only">A mirror the size of a visiting card</span><span class="zh-only">一面名片大小的鏡子</span></h4>
+   <p class="en-only">Gauss designed the heliotrope in 1821 for the survey of Hanover. A small telescope with a mirror in front of it sends sunlight to a station more than a hundred kilometres away, where it shines like a bright star. In the novel he gets the idea at Lüneburg, when a church window across the land catches the sun and blinds him.</p>
+   <p class="zh-only">高斯在 1821 年為漢諾威大地測量設計了日光鏡。一支小望遠鏡，前面裝著一面小鏡子，就能把陽光送到一百多公里外的測站，在那裡亮得像一顆星。小說裡，他是在呂內堡被遠方教堂窗戶反射的陽光刺到眼睛，才想到這個點子。</p>
+   <div class="desc" id="hDesc"></div>
+   <ol class="parts" id="hParts"></ol>
+   <p class="fact en-only">Model images are illustrations based on the principle of Gauss’s double-mirror design, not an exact replica.</p>
+   <p class="fact zh-only">模型圖是依高斯雙鏡設計原理所做的示意，不是精確的複製品。</p>
+  </div>
+ </div>
+ <div id="hSim">
+  <div id="hPatch"><span class="zh-only">光斑</span><span class="en-only">light patch</span></div>
+<div id="hBk"><b>Brocken</b><span class="zh-only" style="font-size:12px">105 公里外</span><span class="en-only" style="font-size:12px">105 km away</span><i>▼</i></div>
+<div id="hScope" class="gl"><canvas id="hScopeC" width="360" height="360"></canvas><div class="cap" id="hScopeCap"></div></div>
+  <div id="hQuote" class="gl"></div>
+  <div id="hCtl" class="gl">
+   <div class="step" id="hStep"></div>
+   <p class="msg" id="hMsg"></p>
+   <div class="grp" id="gAim">
+    <div class="row"><label><span class="en-only">Telescope ↔</span><span class="zh-only">望遠鏡 左右</span></label><input type="range" id="rAz" min="-6" max="18" step="0.01"><div class="fine"><button data-f="rAz,-0.05">‹</button><button data-f="rAz,0.05">›</button></div></div>
+    <div class="row"><label><span class="en-only">Telescope ↕</span><span class="zh-only">望遠鏡 上下</span></label><input type="range" id="rEl" min="-1" max="2" step="0.01"><div class="fine"><button data-f="rEl,-0.02">‹</button><button data-f="rEl,0.02">›</button></div></div>
+   </div>
+   <div class="grp dim" id="gMir">
+    <p class="lock"><span class="zh-only">🔒 先完成第一步（把望遠鏡對準 Brocken），鏡子才會解鎖。</span><span class="en-only">🔒 Finish step 1 (aim the telescope at the Brocken) to unlock the mirror.</span></p>
+    <div class="row"><label><span class="en-only">Mirror ↔</span><span class="zh-only">鏡子 左右</span></label><input type="range" id="rMx" min="-6" max="6" step="0.01"><div class="fine"><button data-f="rMx,-0.02">‹</button><button data-f="rMx,0.02">›</button></div></div>
+    <div class="row"><label><span class="en-only">Mirror ↕</span><span class="zh-only">鏡子 上下</span></label><input type="range" id="rMy" min="-6" max="6" step="0.01"><div class="fine"><button data-f="rMy,-0.02">‹</button><button data-f="rMy,0.02">›</button></div></div>
+   </div>
+   <div class="meter" id="hMeter"></div>
+   <div class="tools"><span id="hClock"></span><span><span class="en-only">Time ×</span><span class="zh-only">時間 ×</span></span><button data-sp="0" title="Pause / 暫停" aria-label="pause">⏸</button><button data-sp="1">1</button><button data-sp="10" aria-pressed="true">10</button><button data-sp="30">30</button><button id="hReset"><span class="en-only">Start again</span><span class="zh-only">重來</span></button></div>
+  </div>
+ </div>
+</div>
+<div id="people" aria-hidden="true"><div class="glass" role="dialog" aria-modal="true" aria-label="Characters">
+<button class="x" id="peopleX" aria-label="Close">×</button>
+<p class="k"><span class="en-only">THE CHARACTERS</span><span class="zh-only">主 要 人 物</span></p>
+<div class="tabs" role="tablist"><button role="tab" data-p="0" aria-selected="true">Winkel</button><button role="tab" data-p="1" aria-selected="false"><span class="en-only">Gauss</span><span class="zh-only">高斯</span></button></div>
+<div class="person on" role="tabpanel" aria-roledescription="slide" aria-label="1 / 2">
+ <div class="fig"><img id="wImg" alt="Porcelain figure of Winkel">
+  <div class="ages" role="group" aria-label="Winkel at three ages"><button data-a="winkel_1813" aria-pressed="false">1813</button><button data-a="winkel_1821" aria-pressed="true">1821</button><button data-a="winkel_1860" aria-pressed="false">1860</button></div>
+  <div class="figcap" id="wCap"></div></div>
+ <div><div class="en-only"><h3>Winkel</h3><div class="role">The narrator · surveyor, artillery officer, Gauss’s former student</div>
+<p class="q">“Of everything in the world, I thought, light is the straightest.”<small>— Chapter II</small></p>
+<p>His name means “angle” in German, and Gauss notices it at once: “Fitting, for a man who is to measure them.” A student in Göttingen in his youth, he wrote a proof of Euclid’s fifth postulate and handed it to his professor. In 1821 he comes back as a lieutenant of artillery, assigned to Gauss’s survey of Hanover, and spends a summer on mountaintops aiming a mirror the size of a visiting card.</p>
+<p>He is patient, exact and shy. He never fired a shot at Waterloo, and for thirty-nine years he never asks Gauss the one question he came back with. The whole novel is his memory, written in 1860, when he finally goes back to every station to measure again.</p>
+<dl><dt>Born</dt><dd>1793</dd><dt>In the story</dt><dd>20 (1813) · 28 (1821) · 67 (1860)</dd><dt>Carries</dt><dd>the heliotrope, a notebook of angles, an unasked question</dd></dl></div><div class="zh-only"><h3>Winkel</h3><div class="role">敘事者 · 測量官、砲兵軍官、高斯從前的學生</div>
+<p class="q">「世上所有的東西裡，光是最直的。」<small>—— 第二章</small></p>
+<p>他的名字在德文裡就是「角」，高斯一看就說：「給一個要去量角的人，倒是合適。」年輕時他在哥廷根當過學生，寫了一份歐幾里得第五公設的證明交給老師。1821 年，他以砲兵中尉的身分被派進高斯的漢諾威大地測量，一整個夏天在山頂上瞄準一面名片大小的鏡子。</p>
+<p>他耐心、精確、內向。在滑鐵盧他一砲未發；三十九年來，他也始終沒有問出回來時想問高斯的那個問題。整本小說是他 1860 年寫下的回憶：他終於回到每一個站點，重新量一遍。</p>
+<dl><dt>生年</dt><dd>1793 年</dd><dt>故事中</dt><dd>20 歲（1813）· 28 歲（1821）· 67 歲（1860）</dd><dt>隨身</dt><dd>日光鏡、一本角度筆記、一個沒問出口的問題</dd></dl></div></div>
+</div>
+<div class="person" role="tabpanel" aria-roledescription="slide" aria-label="2 / 2">
+ <div class="fig"><img id="gImg" alt="Porcelain figure of Gauss"><div class="figcap"><span class="en-only">Göttingen, 1821</span><span class="zh-only">1821 年，哥廷根</span></div></div>
+ <div><div class="en-only"><h3>Carl Friedrich Gauss</h3><div class="role">Mathematician · director of the Göttingen observatory · head of the Hanover survey</div>
+<p class="q">“A triangle does not speak by itself, Lieutenant. It needs its neighbours.”<small>— Chapter III</small></p>
+<p>The greatest mathematician of his age, seen only through Winkel’s eyes. In 1821 he is forty-four, running the survey of the Kingdom of Hanover himself, measuring each angle again and again, and inventing the heliotrope so that sunlight can be seen from one summit to the next. His answer to almost everything is “Once more.”</p>
+<p>He writes in a small, quick hand and says less than he knows. On a globe he draws a triangle with three right angles: “On this table, yes. On the earth, no.” What he thinks about space itself, he keeps to himself.</p>
+<dl><dt>Lived</dt><dd>1777–1855 (real historical figure)</dd><dt>In the story</dt><dd>44 (1821)</dd><dt>Known for</dt><dd>least squares, the heliotrope, the theory of curved surfaces</dd></dl></div><div class="zh-only"><h3>高斯 Carl Friedrich Gauss</h3><div class="role">數學家 · 哥廷根天文台台長 · 漢諾威大地測量主持人</div>
+<p class="q">「一個三角形不會單獨說話，中尉。它需要它的鄰居。」<small>—— 第三章</small></p>
+<p>那個時代最偉大的數學家，但在小說裡只透過 Winkel 的眼睛出現。1821 年他四十四歲，親自主持漢諾威王國的大地測量，一個角一量再量，還發明了日光鏡，讓陽光能從一座山頂被另一座山頂看見。他對幾乎所有事情的回答都是：「再一次。」</p>
+<p>他的字跡細小、快速，說出口的永遠比他知道的少。他在地球儀上畫出三個直角的三角形：「在這張桌子上，是。在地球上，不是。」至於他對「空間」本身怎麼想，他放在心裡。</p>
+<dl><dt>生卒</dt><dd>1777–1855（真實歷史人物）</dd><dt>故事中</dt><dd>44 歲（1821）</dd><dt>代表成就</dt><dd>最小平方法、日光鏡、曲面理論</dd></dl></div></div>
+</div>
+<div class="pnav"><button id="pPrev">‹ <span class="en-only">Previous</span><span class="zh-only">上一位</span></button><span id="pPos">1 / 2</span><button id="pNext"><span class="en-only">Next</span><span class="zh-only">下一位</span> ›</button></div>
+</div></div>
+<div id="about" aria-hidden="true"><div class="glass" role="dialog" aria-modal="true" aria-labelledby="aboutH">
+<button class="x" id="aboutX" aria-label="Close">×</button>
+<div class="en-only">
+<h3 id="aboutH">Two Right Angles</h3>
+<p class="q">“Do the three angles of a triangle always make two right angles?”</p>
+<p>Mathematics is not only theorems in a textbook. It can also be a question a man carries for a lifetime and never asks. Angles and errors leave their traces in a mirror’s flash on a mountaintop, in church towers on a misty heath, in an old letter, and they lead us back to Göttingen in 1821, where Gauss set out to measure the land, and, quietly, the shape of space itself.</p>
+<h4>WHAT KIND OF BOOK IS THIS</h4>
+<p>A historical novel of mathematics, set during Gauss’s 1821 survey of Hanover and told through the memories of a retired artillery officer. It is part memoir, part quiet teacher–student story: no villains, no adventure, only a question that goes unasked for thirty-nine years. Readers of popular mathematics and of quiet, character-driven historical fiction will feel at home. No knowledge of non-Euclidean geometry is needed.</p>
+<h4>HIGHLIGHTS</h4>
+<ul>
+<li><b>A warm, human historical novel</b> that turns non-Euclidean geometry into a story between teacher and student. Gauss, the heliotrope, least squares and the fifth postulate come to life; readers puzzle and understand alongside the hero.</li>
+<li><b>See how a mathematician really thinks.</b> Measure an angle twenty times, let the errors cancel by least squares, subtract what the curved earth owes, and see what remains. Learn the difference between “proven true” and “not proven false.”</li>
+<li><b>Where surveying, astronomy, physics and philosophy meet.</b> Sunlight reflected off the Inselsberg, a steeple that “rises” in the mist, the word “non-Euclidean” in Gauss’s letters.</li>
+</ul>
+<h4>PART THE FIRST · LIGHT ON THE SUMMIT</h4>
+<p>In 1821, Winkel returns to Göttingen in an artillery uniform. At Waterloo he never fired a shot; now he aims a mirror the size of a visiting card and sends sunlight fourteen German miles. On a globe, Gauss draws a triangle with three right angles: “On this table, yes. On the earth, no.”</p>
+<h4>PART THE SECOND · CHURCH TOWERS IN THE MIST</h4>
+<p>The heath has no hills, so church towers become the stations. Gauss always says, “Once more.” Fogbound at an inn, he asks: from what was the fifth postulate ever proved? At the bottom of a cupboard, Winkel finds his own youthful proof, with two letters in Gauss’s hand beside it: r/k.</p>
+<h4>PART THE THIRD · A DIFFERENT SENTENCE</h4>
+<p>The three angles sum to 180° 0′ 14.211″, within the margin of error. “So Euclid is right.” “No. So Euclid has not been proved wrong. That is a different sentence.” By the fire, Gauss speaks of a geometry whose angles fall short of two right angles without any contradiction, and then says, “You will not tell anyone of this.”</p>
+<h4>EPILOGUE · THE DRAWER</h4>
+<p>In 1860, sixty-seven-year-old Winkel reads a letter that was not written to him, and finally understands what Gauss knew, and why he never said it.</p>
+<p>With a prologue, three parts, two interludes and an epilogue, <i>Two Right Angles</i> tells of thirty-nine years of silence between a surveyor and a genius: the romance of reason, and a reminder that the angles of a single triangle can measure the shape of the universe.</p>
+</div>
+<div class="zh-only">
+<h3>兩直角 Two Right Angles</h3>
+<p class="q">「三角形的三個角加起來，一定是兩直角嗎？」</p>
+<p>數學不只是課本上的定理，它也是一個人一輩子沒問出口的問題。那些角度與誤差，是藏在山頂鏡光、荒原教堂塔與一封舊信裡的足跡，帶我們回到 1821 年的哥廷根，跟著高斯一起丈量天地，也丈量「空間」本身。</p>
+<h4>這是什麼樣的小說</h4>
+<p>一部以高斯 1821 年漢諾威大地測量為背景的數學史歷史小說，透過一位退役砲兵的回憶，寫非歐幾何誕生前夜那段「知道卻不說」的沉默。帶有回憶錄體與師生小說的成分：沒有反派、沒有冒險，張力來自一個問了三十九年都沒問出口的問題。喜歡數學普及書、或喜歡節奏安靜的歷史小說的讀者都適合，高中以上即可讀懂，不需要先會非歐幾何。</p>
+<h4>本書特色</h4>
+<ul>
+<li><b>最有溫度的歷史小說，把非歐幾何說成一段師生故事。</b>透過退役砲兵 Winkel 的回憶，讓高斯、日光鏡、最小平方法與第五公設走進故事，讀者不必先懂公式，也能跟著主角一起困惑、一起明白。</li>
+<li><b>從量測、誤差到證明，體驗數學家真正的思考方式。</b>一個角量二十次、用最小平方法讓誤差互相抵消、扣掉地球曲率再看剩下什麼。在閱讀中學會「什麼叫被證明，什麼只是沒被證明是錯的」。</li>
+<li><b>跨越測量學、天文、物理與哲學，數學就在大地之上。</b>從 Inselsberg 山頂的反射陽光、霧中「升高」的尖塔，到高斯書信裡的「非歐幾里得」。</li>
+</ul>
+<h4>第一部　山頂上的光</h4>
+<p>1821 年，Winkel 穿著砲兵制服回到哥廷根。在滑鐵盧他一砲未發，如今卻要用一面名片大小的鏡子，把陽光送到十四德里外。高斯在地球儀上畫出三個直角的三角形：「在這張桌子上，是。在地球上，不是。」</p>
+<h4>第二部　霧中的教堂塔</h4>
+<p>荒原上沒有山，就用教堂塔當站點。高斯總說「再一次」。被大霧困在旅店的夜裡，他問：第五公設是從什麼證明的？Winkel 在櫃子底翻到自己年少的證明，旁邊有高斯的筆跡：r/k。</p>
+<h4>第三部　另一句話</h4>
+<p>三個角加起來是 180° 0′ 14.211″，落在誤差之內。「所以歐幾里得是對的。」「不，所以歐幾里得沒有被證明是錯的。這是另一句話。」爐火邊，高斯談起一種角和小於兩直角、卻毫無矛盾的幾何，然後說：「這些事，你不會對任何人說。」</p>
+<h4>尾聲　抽屜</h4>
+<p>1860 年，六十七歲的 Winkel 讀到一封不是寫給他的信，才明白當年高斯知道什麼、又為什麼從沒說。</p>
+<p>本書以序章、三部、兩段插曲與尾聲，寫一位測量官與一位天才之間沉默的三十九年。刻劃理性的浪漫，帶我們重新看見：一個三角形的角，原來可以量出整個宇宙的形狀。</p>
+</div>
+<div class="cta"><button class="pri" id="aboutWatchB">▶ <span class="en-only">Watch the story</span><span class="zh-only">觀看故事簡介</span></button><button id="aboutMathB"><span class="en-only">Mathematical background</span><span class="zh-only">數學背景</span></button><button id="aboutCloseB"><span class="en-only">Close</span><span class="zh-only">關閉</span></button></div>
+</div></div>
 <script>window.__IMG=__IMG_JSON__;</script>
 <script>window.__RELIEF=__RELIEF_JSON__;</script>
 <script type="module">
