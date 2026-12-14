@@ -553,6 +553,23 @@ function closeMath() { $('math').classList.remove('on'); $('math').setAttribute(
 function mathGo(n) { const b = $('mathBody'); n = +n;
   const t = n ? document.getElementById('m' + n) : null;
   b.scrollTo({ top: t ? t.offsetTop - b.offsetTop - 8 : 0, behavior: 'smooth' }); $('mathNav').value = '0'; }
+function goHome() { if (playing) togglePlay(); closeAbout(); closeRead(); closeMath(); closePeople(); $('outline').classList.remove('on');
+  if (window.HELIO && HELIO.isOpen()) HELIO.close(); go(0); }
+btn('homeT', goHome);
+// ---------- 全螢幕 ----------
+const D = document, fsEl = () => D.fullscreenElement || D.webkitFullscreenElement;
+const fsOk = D.fullscreenEnabled || D.webkitFullscreenEnabled;
+if (!fsOk) $('fsT').classList.add('hide');
+function toggleFS() { const r = D.documentElement;
+  if (fsEl()) (D.exitFullscreen || D.webkitExitFullscreen).call(D);
+  else { const p = (r.requestFullscreen || r.webkitRequestFullscreen).call(r); if (p && p.catch) p.catch(() => { }); } }
+function fsUI() { const on = !!fsEl(); $('fsT').textContent = on ? '✕' : '⛶';
+  const t = on ? (lang === 'zh' ? '離開全螢幕 (F)' : 'Exit full screen (F)') : (lang === 'zh' ? '全螢幕 (F)' : 'Full screen (F)');
+  $('fsT').title = t; $('fsT').setAttribute('aria-label', t); }
+D.addEventListener('fullscreenchange', fsUI); D.addEventListener('webkitfullscreenchange', fsUI);
+btn('fsT', toggleFS);
+addEventListener('keydown', e => { if (fsOk && (e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) toggleFS(); });
+
 btn('mathB', () => openMath()); btn('aboutMathB', () => openMath()); btn('mathX', closeMath);
 $('mathNav').addEventListener('change', e => mathGo(e.target.value));
 $('mathNav').addEventListener('click', e => e.stopPropagation());

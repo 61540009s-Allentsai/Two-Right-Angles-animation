@@ -17,6 +17,10 @@ def keep(m):
     tex.append(m.group(1).strip()); return f'\n\nMATHBLOCK{len(tex)-1}X\n\n'
 md = re.sub(r'```latex\n(.*?)\n```', keep, md, flags=re.S)
 assert '```' not in md, 'other code block left'
+# 內文裡的純文字上下標（k\_g、E\_v、e^(−s/a)）→ HTML 上下標
+md = re.sub(r'([A-Za-z])\\_([A-Za-z0-9]+)', r'\1<sub>\2</sub>', md)
+md = re.sub(r'e\^\(([^()]*)\)', r'e<sup>\1</sup>', md)
+
 
 # 3) 圖片佔位 + 下一行的斜體圖說 → figure
 figs = []
